@@ -1,7 +1,7 @@
 <?php
 
 define('ABSPATH', __DIR__);
-define('CLEVERS_REMOTE_VERSION', '1.0.0');
+define('CLEVERS_REMOTE_VERSION', '1.0.1');
 define('CLEVERS_REMOTE_PLUGIN_FILE', dirname(__DIR__) . '/clevers-remote.php');
 define('CLEVERS_REMOTE_PLUGIN_DIR', dirname(__DIR__) . '/');
 define('CLEVERS_REMOTE_OPTIONS_KEY', 'clevers_remote_options');
@@ -214,7 +214,7 @@ function clevers_remote_get_options() {
         'remote_allow_plugin_updates' => false,
         'remote_allow_theme_updates' => false,
         'remote_allow_core_updates' => false,
-        'remote_allow_cron' => true,
+        'remote_allow_cron' => false,
         'remote_allow_report_actions' => true,
     );
 

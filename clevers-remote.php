@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Clevers Remote Agent
  * Description: Connects a WordPress site to Clevers Remote for remote operations, telemetry, and controlled maintenance actions.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Author: Clevers
  * Text Domain: clevers-remote
  * License: GPL-2.0-or-later
@@ -13,7 +13,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('CLEVERS_REMOTE_VERSION', '1.0.0');
+define('CLEVERS_REMOTE_VERSION', '1.0.1');
 define('CLEVERS_REMOTE_PLUGIN_FILE', __FILE__);
 define('CLEVERS_REMOTE_PLUGIN_DIR', plugin_dir_path(__FILE__));
 
@@ -41,7 +41,10 @@ function clevers_remote_get_options() {
         'remote_allow_plugin_updates' => false,
         'remote_allow_theme_updates' => false,
         'remote_allow_core_updates' => false,
-        'remote_allow_cron' => true,
+        // Ejecuta wp_cron() desde el backend: es una accion con efectos, no
+        // debe venir activa de fabrica. Se habilita en Settings cuando el
+        // backend realmente la usa.
+        'remote_allow_cron' => false,
         'remote_allow_report_actions' => true,
     );
 
