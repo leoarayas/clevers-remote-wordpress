@@ -51,6 +51,9 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
+          # El vendor no se versiona (.gitignore), así que PHPUnit se instala
+          # como herramienta global. El phar 9.6 corre en 7.4 y en 8.5.
+          tools: phpunit:^9.6
           coverage: none
 
       - name: Check PHP syntax
@@ -62,6 +65,5 @@ jobs:
           done
           echo "All PHP files have valid syntax."
 
-      # El vendor se versiona con PHPUnit 9.6, que corre también en 8.4/8.5.
       - name: Run test suite
-        run: php vendor/bin/phpunit --configuration phpunit.xml.dist
+        run: phpunit --configuration phpunit.xml.dist
