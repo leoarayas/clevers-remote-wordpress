@@ -3,7 +3,7 @@ Contributors: clevers
 Tags: remote-management, maintenance, wordpress, operations
 Requires at least: 6.0
 Tested up to: 7.2
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -30,6 +30,11 @@ It can report telemetry, register the site, send heartbeats, poll remote command
 No. Sensitive actions should remain disabled unless your backend needs them and you are auditing command execution.
 
 == Changelog ==
+= 1.0.1 =
+* Seguridad: `remote_allow_cron` deja de venir activo por defecto (ejecuta `wp_cron()` desde el backend). Se habilita en Settings cuando el backend lo usa.
+* CI: `composer validate --strict` y `composer audit --locked`; matriz PHP 7.4 a 8.5.
+* Un test verifica que la Version del plugin, la constante y el `Stable tag` coincidan.
+
 = 1.0.0 =
 * Initial split of the remote-management plugin from the monitoring-only agent.
 * Added separate remote status, registration, heartbeat, polling, and command audit flows.

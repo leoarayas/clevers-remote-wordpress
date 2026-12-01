@@ -2,7 +2,7 @@
 
 ## Plugin Status
 
-**Current Status:** Active — Initial release (v1.0.0)
+**Current Status:** Active — v1.0.1
 
 **Purpose:** Connects a WordPress site to Clevers Remote for controlled remote operations and telemetry.
 
@@ -107,7 +107,30 @@ chore: update dependencies
 - **Input sanitization** — All input is sanitized
 - **Output escaping** — All output is escaped
 
+## Release
+
+Cada release se publica con un tag `vX.Y.Z` que apunta al commit publicado. El
+`Stable tag` de `readme.txt`, la cabecera `Version` del plugin y la constante
+`CLEVERS_REMOTE_VERSION` deben decir lo mismo: `tests/VersionConsistencyTest.php`
+falla si se desincronizan.
+
+```bash
+# 1. Subir la version en los tres lugares y agregar la entrada al changelog.
+# 2. Commit y merge a main.
+git checkout main && git pull
+# 3. Tag anotado sobre el commit publicado.
+git tag -a v1.0.1 -m "Clevers Remote Agent 1.0.1"
+git push origin v1.0.1
+```
+
+Los tags existentes son `v1.0.0` (release inicial).
+
 ## Changelog
+
+### 1.0.1
+- `remote_allow_cron` deja de venir activo por defecto: ejecuta `wp_cron()` desde el backend
+- CI valida `composer.json`/lock y audita dependencias; matriz PHP 7.4 a 8.5
+- Test que exige que la version del plugin, la constante y el `Stable tag` coincidan
 
 ### 1.0.0
 - Initial release

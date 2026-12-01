@@ -10,13 +10,38 @@ permissions:
   contents: read
 
 jobs:
+  composer:
+    name: Composer validate + audit
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+
+      # El lockfile se versiona, pero hasta ahora nunca se validaba: un
+      # composer.json desincronizado del lock pasaba el CI igual.
+      - name: Validate composer.json and lock
+        run: composer validate --strict --no-check-publish
+
+      # Falla si una dependencia del lock tiene un advisory de seguridad.
+      - name: Audit locked dependencies
+        run: composer audit --locked
+
   test:
     name: PHP ${{ matrix.php }} Tests
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        php: ['7.4', '8.0', '8.1', '8.2', '8.3']
+        # 7.4 es el mínimo soportado (readme: Requires PHP: 7.4).
+        # 8.4 y 8.5 se agregaron después de correr la suite en ambas.
+        php: ['7.4', '8.0', '8.1', '8.2', '8.3', '8.4', '8.5']
 
     steps:
       - name: Checkout repository
@@ -26,6 +51,8 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
+          # El vendor no se versiona (.gitignore), así que PHPUnit se instala
+          # como herramienta global. El phar 9.6 corre en 7.4 y en 8.5.
           tools: phpunit:^9.6
           coverage: none
 
