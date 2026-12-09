@@ -102,4 +102,35 @@ final class ClientTest extends TestCase {
         $this->assertSame('failed', $result['results'][0]['status']);
         $this->assertStringContainsString('blocked', $result['results'][0]['message']);
     }
+
+    public function test_poll_commands_rejects_read_and_cron_when_disabled(): void {
+        $GLOBALS['mock_state']['options'][CLEVERS_REMOTE_OPTIONS_KEY]['remote_allow_read'] = false;
+        $GLOBALS['mock_state']['options'][CLEVERS_REMOTE_OPTIONS_KEY]['remote_allow_cron'] = false;
+        $GLOBALS['mock_state']['http_response'] = array(
+            'response' => array('code' => 200),
+            'body' => json_encode(array(
+                'commands' => array(
+                    array(
+                        'id' => 'cmd-read-disabled',
+                        'type' => 'ping',
+                        'payload' => array(),
+                    ),
+                    array(
+                        'id' => 'cmd-cron-disabled',
+                        'type' => 'run_due_cron',
+                        'payload' => array(),
+                    ),
+                ),
+            )),
+        );
+
+        $result = $this->client->poll_commands(true);
+        $this->assertIsArray($result);
+        $this->assertSame(2, $result['commands_executed']);
+
+        foreach ($result['results'] as $command_result) {
+            $this->assertSame('failed', $command_result['status']);
+            $this->assertStringContainsString('blocked', $command_result['message']);
+        }
+    }
 }

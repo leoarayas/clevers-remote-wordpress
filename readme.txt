@@ -17,6 +17,12 @@ It can register a site with a remote backend, send heartbeat and telemetry data,
 
 This plugin is intended for managed environments and private distribution, not for WordPress.org-style monitoring-only use cases.
 
+== Default remote policy ==
+* `remote_allow_read` is **enabled by default**. It only lets the configured backend read site status and plugin/theme inventory (`ping`, `get_snapshot`, `list_plugins`, `list_themes`); it does not modify the site. Disable it in Settings > Clevers Remote if the backend must not run read commands.
+* `remote_allow_cron` is **disabled by default** because `run_due_cron` executes `wp_cron()` and can trigger actions with side effects. Enable it in Settings > Clevers Remote only when the backend needs remote cron execution.
+
+These defaults apply to new installations and to options that have never been saved. Explicitly saved policy values are preserved.
+
 == Installation ==
 1. Copy the `clevers-remote` folder into `wp-content/plugins/`.
 2. Activate the plugin from the Plugins screen.
@@ -27,7 +33,11 @@ This plugin is intended for managed environments and private distribution, not f
 It can report telemetry, register the site, send heartbeats, poll remote commands, and execute only the capabilities allowed in local settings.
 
 = Is every remote action enabled by default? =
-No. Sensitive actions should remain disabled unless your backend needs them and you are auditing command execution.
+No. Sensitive actions should remain disabled unless your backend needs them and you are auditing command execution. Read commands are enabled by default; remote cron and all update/plugin-toggle commands are disabled by default.
+
+== Upgrade Notice ==
+= 1.0.1 =
+`remote_allow_cron` is now disabled by default. When upgrading from 1.0.0, sites that never saved this option must explicitly enable **Permitir ejecutar cron remoto** in Settings > Clevers Remote if they still need `run_due_cron`. Sites that already saved `remote_allow_cron = true` keep that value. `remote_allow_read` remains enabled by default and requires no migration.
 
 == Changelog ==
 = 1.0.1 =

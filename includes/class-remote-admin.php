@@ -247,6 +247,7 @@ class Clevers_Remote_Admin {
             <label style="display:block; margin-bottom:4px;">
                 <input type="checkbox" name="<?php echo esc_attr( $key ); ?>[remote_allow_read]" value="1" <?php checked(!empty($options['remote_allow_read'])); ?> />
                 Permitir comandos de lectura (`ping`, `get_snapshot`, `list_plugins`, `list_themes`)
+                <br><span class="description">Por defecto: activada. Solo consulta inventario y estado para el backend configurado; no ejecuta cambios en el sitio.</span>
             </label>
             <label style="display:block; margin-bottom:4px;">
                 <input type="checkbox" name="<?php echo esc_attr( $key ); ?>[remote_allow_plugin_toggle]" value="1" <?php checked(!empty($options['remote_allow_plugin_toggle'])); ?> />
@@ -267,6 +268,7 @@ class Clevers_Remote_Admin {
             <label style="display:block; margin-bottom:4px;">
                 <input type="checkbox" name="<?php echo esc_attr( $key ); ?>[remote_allow_cron]" value="1" <?php checked(!empty($options['remote_allow_cron'])); ?> />
                 Permitir ejecutar cron remoto (`run_due_cron`)
+                <br><span class="description">Por defecto: desactivada. Ejecuta `wp_cron()` y puede disparar acciones con efectos; actívala solo si el backend la necesita.</span>
             </label>
             <label style="display:block;">
                 <input type="checkbox" name="<?php echo esc_attr( $key ); ?>[remote_allow_report_actions]" value="1" <?php checked(!empty($options['remote_allow_report_actions'])); ?> />
