@@ -67,3 +67,17 @@ jobs:
 
       - name: Run test suite
         run: phpunit --configuration phpunit.xml.dist
+
+  release-tag:
+    name: Release tag matches Stable tag
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository with tags
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Verify Stable tag has a git release tag
+        shell: bash
+        run: bash .github/scripts/verify-release-tag.sh
