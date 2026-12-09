@@ -36,6 +36,9 @@ jobs:
   test:
     name: PHP ${{ matrix.php }} Tests
     runs-on: ubuntu-latest
+    # CLE-689: validate + audit son paso previo a los tests, no un job paralelo:
+    # si el lockfile está roto o tiene advisories, no tiene sentido correr la matriz.
+    needs: composer
     strategy:
       fail-fast: false
       matrix:
