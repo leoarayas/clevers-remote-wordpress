@@ -44,8 +44,16 @@ if ! git show-ref --verify --quiet "$release_ref"; then
     exit 1
 fi
 
-if ! git merge-base --is-ancestor "$release_ref" HEAD; then
-    echo "::error::Release tag ${release_tag} must be an ancestor of HEAD." >&2
+# El tag tiene que estar en main: con squash/rebase un tag puesto sobre el
+# commit del PR quedaria fuera del historial publicado.
+ancestor_base="origin/main"
+
+if ! git rev-parse --verify --quiet "$ancestor_base" >/dev/null; then
+    ancestor_base="HEAD"
+fi
+
+if ! git merge-base --is-ancestor "$release_ref" "$ancestor_base"; then
+    echo "::error::Release tag ${release_tag} must be an ancestor of ${ancestor_base}." >&2
     exit 1
 fi
 

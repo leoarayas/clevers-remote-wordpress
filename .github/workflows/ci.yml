@@ -3,6 +3,7 @@ name: CI
 on:
   push:
     branches: [main]
+    tags: ['v*']
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -71,9 +72,12 @@ jobs:
 
   release-tag:
     name: Release tag matches Stable tag
-    # Un PR puede preparar una versión antes de publicar su tag. Exigirlo ahí
-    # bloquearía el release o incentivaría tags sobre commits que no llegan a main.
-    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    # Se valida cuando se publica el tag (o a mano sobre main), no en cada push:
+    # el flujo del repo es mergear el bump de Stable tag y despues taguear, y en
+    # ese orden un check en el push a main quedaria rojo hasta crear el tag.
+    if: >-
+      (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v'))
+      || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
 
     steps:
