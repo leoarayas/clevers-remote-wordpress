@@ -5,6 +5,7 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -70,6 +71,9 @@ jobs:
 
   release-tag:
     name: Release tag matches Stable tag
+    # Un PR puede preparar una versión antes de publicar su tag. Exigirlo ahí
+    # bloquearía el release o incentivaría tags sobre commits que no llegan a main.
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
 
     steps:
