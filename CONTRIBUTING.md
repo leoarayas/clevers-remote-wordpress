@@ -99,6 +99,16 @@ chore: update dependencies
 - Verify admin pages load correctly
 - Check cron jobs are scheduled
 
+### PHP versions and `config.platform`
+
+The plugin supports PHP 7.4 to 8.5 (`Requires PHP: 7.4` in `readme.txt`, the same range as the CI matrix).
+
+`composer.json` pins `config.platform.php` to `7.4.0` on purpose. Composer resolves dependencies as if it ran on PHP 7.4.0, whichever PHP version runs `composer update`, and the lock records that platform. `composer install` then checks the lock against the recorded platform, not against the PHP version running it. The committed `composer.lock` therefore installs on every supported version, 8.4 and 8.5 included.
+
+Keep the pin in place. Without it, a `composer update` on PHP 8.5 locks `doctrine/instantiator` 2.2.0, which requires `php ^8.4`, and the lock stops installing on PHP 7.4 to 8.3.
+
+If the minimum PHP version of the plugin changes, update `readme.txt`, the CI matrix in `.github/workflows/ci.yml` and this pin together.
+
 ## Security
 
 - **Never commit API keys** — Use WordPress options
