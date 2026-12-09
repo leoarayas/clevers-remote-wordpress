@@ -105,9 +105,11 @@ The plugin supports PHP 7.4 to 8.5 (`Requires PHP: 7.4` in `readme.txt`, the sam
 
 `composer.json` pins `config.platform.php` to `7.4.0` on purpose. Composer resolves dependencies as if it ran on PHP 7.4.0, whichever PHP version runs `composer update`, and the lock records that platform. `composer install` then checks the lock against the recorded platform, not against the PHP version running it. The committed `composer.lock` therefore installs on every supported version, 8.4 and 8.5 included.
 
+A green `composer install` on PHP 8.4 or 8.5 does not show that the locked dependencies run there, because the check used the recorded platform (7.4.0). The CI matrix does not show it either: its jobs run PHPUnit as a tool (`tools: phpunit:^9.6`) and never install the lock. To test the locked dependencies on another PHP version, run `composer install` and then `vendor/bin/phpunit` with that PHP.
+
 Keep the pin in place. Without it, a `composer update` on PHP 8.5 locks `doctrine/instantiator` 2.2.0, which requires `php ^8.4`, and the lock stops installing on PHP 7.4 to 8.3.
 
-If the minimum PHP version of the plugin changes, update `readme.txt`, the CI matrix in `.github/workflows/ci.yml` and this pin together.
+If the minimum PHP version of the plugin changes, update `Requires PHP` in `readme.txt`, the CI matrix in `.github/workflows/ci.yml` and this pin together. Update the `Requires PHP` header in `clevers-remote.php` and `require.php` in `composer.json` as well, if they are declared.
 
 ## Security
 
