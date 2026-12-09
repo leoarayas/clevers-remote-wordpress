@@ -36,6 +36,8 @@ function clevers_remote_get_options() {
         'agent_key' => '',
         'endpoint_url' => '',
         'interval_hours' => 6,
+        // Solo permite consultas de inventario al backend configurado; no
+        // ejecuta cambios y es la capacidad basica de gestion del agente.
         'remote_allow_read' => true,
         'remote_allow_plugin_toggle' => false,
         'remote_allow_plugin_updates' => false,
